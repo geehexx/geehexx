@@ -53,8 +53,8 @@ def test_generated_readme_is_public_safe_and_source_aligned() -> None:
     assert "mcp-web" in current
     assert "Sydney-based Australian citizen" in current
     assert "Thailand-based" not in current
-    assert "Remote preferred" in current
-    assert "open to hybrid or on-site roles" in current
+    assert "Remote preferred" not in current
+    assert "open to hybrid or on-site roles" not in current
     assert "**T3**" in current
     assert "Stealth Startup" not in current
     assert "Australia relocation" not in current
@@ -134,17 +134,17 @@ def test_current_location_and_preferences_do_not_imply_regional_remote_limits() 
     assert resume["basics"]["location"]["city"] == "Sydney"
     assert resume["basics"]["location"]["region"] == "New South Wales"
     preference = "Remote preferred; open to hybrid or on-site roles"
-    assert resume["basics"]["x_contact"]["remote"] == preference
+    assert "remote" not in resume["basics"]["x_contact"]
     for template in ("README.md.j2", "resume.md.j2", "site_index.html.j2"):
         rendered = render_template(resume, ROOT / "templates", template)
         assert "Sydney" in rendered
         assert "APAC" not in rendered
         assert "overlap" not in rendered
     markdown = render_template(resume, ROOT / "templates", "resume.md.j2")
-    assert preference in markdown
+    assert preference not in markdown
     rendercv = to_rendercv(resume)
-    assert any(
-        connection["placeholder"] == preference
+    assert all(
+        connection["placeholder"] != preference
         for connection in rendercv["cv"]["custom_connections"]
     )
     assert resume["work"][0]["location"] == "Remote / UK client"
