@@ -42,9 +42,9 @@ work:
     memory use through embedding and ranking optimization.
   - Designed interactive discovery over a structured procurement ontology, using mutual-information scoring
     to prioritize follow-up questions and graceful degradation for vague or under-specified queries.
-  - Architected AWS CDK Python infrastructure across ECS Fargate, RDS PostgreSQL, ElastiCache Redis, Cognito,
-    WAF, and cdk-nag controls, moving deployments from scripts toward CloudFormation-managed state and
-    rollback-friendly delivery.
+  - Designed and built modular OpenTofu infrastructure on AWS, including RDS PostgreSQL. Rebuilt the
+    stack in Python CDK with ECS Fargate and EC2-hosted PostgreSQL, and automated Fargate staging releases
+    through GitHub Actions.
   x_display:
     dateLabel: Feb 2026 - Jun 2026
   x_profile:
